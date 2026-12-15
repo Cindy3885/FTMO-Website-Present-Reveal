@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#203b34">
+<title>An Early Christmas Present</title>
+
+<style>
+:root {
+  --forest: #203b34;
+  --deep: #142a26;
+  --cream: #fff7e7;
+  --gold: #f0cf86;
+  --red: #b94e4d;
+  --ink: #34483e;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.scene {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  padding: 35px 16px 58px;
+  background:
+    radial-gradient(ellipse at 50% 72%,
+      #637657 0,
+      #345345 42%,
+      #172e29 100%);
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 8% 16%, #fff0c8 98%, transparent),
+    radial-gradient(2px 2px at 22% 35%, #fff0c8 98%, transparent),
+    radial-gradient(2px 2px at 78% 14%, #fff0c8 98%, transparent),
+    radial-gradient(2px 2px at 91% 38%, #fff0c8 98%, transparent),
+    radial-gradient(2px 2px at 39% 10%, #fff0c8 98%, transparent);
+  opacity: .9;
+}
+
+.glow {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: #f0c979;
+  filter: blur(105px);
+  opacity: .15;
+  top: 20%;
+  left: calc(50% - 180px);
+}
+
+/* FALLING SNOW */
+
+.snow {
+  position: fixed;
+  inset: -100px 0 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+  background-repeat: repeat;
+  animation: snowfall 18s linear infinite;
+}
+
+.snow.one {
+  background-image:
+    radial-gradient(3px 3px at 40px 40px, #fff 95%, transparent),
+    radial-gradient(2px 2px at 150px 180px, #fff 95%, transparent),
+    radial-gradient(3px 3px at 280px 90px, #fff 95%, transparent),
+    radial-gradient(2px 2px at 380px 250px, #fff 95%, transparent);
+  background-size: 400px 350px;
+  opacity: .75;
+}
+
+.snow.two {
+  background-image:
+    radial-gradient(2px 2px at 80px 110px, #fff 95%, transparent),
+    radial-gradient(4px 4px at 210px 60px, #fff 95%, transparent),
+    radial-gradient(2px 2px at 330px 200px, #fff 95%, transparent);
+  background-size: 350px 300px;
+  animation-duration: 27s;
+  animation-delay: -9s;
+  opacity: .5;
+}
+
+.snow.three {
+  background-image:
+    radial-gradient(4px 4px at 120px 80px, #fff 95%, transparent),
+    radial-gradient(3px 3px at 300px 170px, #fff 95%, transparent);
+  background-size: 420px 400px;
+  animation-duration: 35s;
+  animation-delay: -15s;
+  opacity: .35;
+}
+
+@keyframes snowfall {
+  from { transform: translateY(-100px); }
+  to { transform: translateY(100vh); }
+}
+
+/* CHRISTMAS FAIRY LIGHTS */
+
+.fairy-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 85px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.fairy-lights svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bulb {
+  animation: twinkle 2s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bulb:nth-child(2n) { animation-delay: .7s; }
+.bulb:nth-child(3n) { animation-delay: 1.2s; }
+
+@keyframes twinkle {
+  from {
+    opacity: .55;
+    filter: drop-shadow(0 0 2px #f5d98c);
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 9px #ffdf8b);
+  }
+}
+
+.content {
+  width: min(790px, 100%);
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.eyebrow {
+  font: 700 11px/1.5 Arial, sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #f0dcae;
+}
+
+h1 {
+  font-size: clamp(34px, 7vw, 58px);
+  font-weight: normal;
+  line-height: 1.05;
+  margin: 12px 0;
+  text-shadow: 0 3px 20px #10231f;
+}
+
+.intro {
+  font-size: clamp(16px, 3.4vw, 20px);
+  line-height: 1.6;
+  color: #f8ecd7;
+  margin: 0 auto 13px;
+  max-width: 570px;
+}
+
+.art {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  position: relative;
+}
+
+.art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 12px 16px #10231f55);
+}
+
+.gift-hit {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  width: 22%;
+  height: 31%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gift-hit:focus-visible {
+  outline: 3px solid #fff2c8;
+  border-radius: 12px;
+}
+
+.hint {
+  font: 700 12px Arial, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #f2d99e;
+  margin: 2px 0 16px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid #e9ce91;
+  background: #f4e5c5;
+  color: #284137;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font: 700 12px Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #10231f55;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.btn:hover {
+  background: #fff5df;
+  transform: translateY(-2px);
+}
+
+.btn.secondary {
+  background: #304e42;
+  color: #fff1d2;
+  border-color: #c8ae76;
+}
+
+.music-note {
+  font: 12px/1.6 Arial, sans-serif;
+  color: #e7dec9;
+  margin: 11px auto 0;
+  max-width: 420px;
+}
+
+.music-credit {
+  font: 11px Arial, sans-serif;
+  margin: 8px auto 20px;
+}
+
+.music-credit a {
+  color: #f0dcae;
+  text-decoration: underline;
+}
+
+.panel {
+  display: none;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: clamp(23px, 5vw, 46px);
+  max-width: 690px;
+  margin: 22px auto 0;
+  box-shadow: 0 18px 55px #0c211c88;
+  text-align: left;
+  animation: appear .7s ease both;
+}
+
+.panel.show { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel h2 {
+  text-align: center;
+  font-size: clamp(27px, 5vw, 39px);
+  font-weight: normal;
+  margin: 0 0 20px;
+  color: #385548;
+}
+
+.panel p {
+  font-size: 17px;
+  line-height: 1.78;
+  margin: 0 0 14px;
+}
+
+.panel .greeting {
+  text-align: center;
+  font-size: 19px;
+  font-weight: bold;
+  color: #385548;
+}
+
+.panel .signoff {
+  text-align: center;
+  margin-top: 25px;
+  font-style: italic;
+}
+
+.next-wrap {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.final {
+  display: none;
+  text-align: center;
+  margin: 28px auto 0;
+  animation: appear .7s ease both;
+}
+
+.final.show { display: block; }
+
+.final p {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.final a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 15px 26px;
+  border-radius: 30px;
+  background: #f4e5c5;
+  color: #284137;
+  text-decoration: none;
+  font: 700 12px Arial, sans-serif;
+  letter-spacing: .12em;
+}
+
+.smallprint {
+  font: 11px Arial, sans-serif;
+  color: #e0d5bd;
+  margin-top: 25px;
+}
+
+@media(max-width:480px) {
+  .scene { padding-top: 100px; }
+  .panel p { font-size: 16px; }
+  .fairy-lights { height: 75px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *:before, *:after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="scene">
+
+<div class="stars"></div>
+<div class="glow"></div>
+
+<!-- LAYERS OF FALLING SNOW -->
+<div class="snow one"></div>
+<div class="snow two"></div>
+<div class="snow three"></div>
+
+<!-- TWINKLING CHRISTMAS LIGHTS -->
+<div class="fairy-lights">
+<svg viewBox="0 0 720 85" preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <path d="M0 5 Q180 65 360 22 Q540 -5 720 45"
+        stroke="#b89b65" stroke-width="2" fill="none"/>
+
+  <g fill="#f7d98f">
+    <circle class="bulb" cx="35" cy="18" r="5"/>
+    <circle class="bulb" cx="105" cy="39" r="5"/>
+    <circle class="bulb" cx="175" cy="48" r="5"/>
+    <circle class="bulb" cx="245" cy="43" r="5"/>
+    <circle class="bulb" cx="315" cy="29" r="5"/>
+    <circle class="bulb" cx="385" cy="18" r="5"/>
+    <circle class="bulb" cx="455" cy="13" r="5"/>
+    <circle class="bulb" cx="525" cy="19" r="5"/>
+    <circle class="bulb" cx="595" cy="30" r="5"/>
+    <circle class="bulb" cx="665" cy="39" r="5"/>
+  </g>
+
+  <g fill="#e77b65">
+    <circle class="bulb" cx="70" cy="29" r="4"/>
+    <circle class="bulb" cx="210" cy="47" r="4"/>
+    <circle class="bulb" cx="350" cy="22" r="4"/>
+    <circle class="bulb" cx="490" cy="15" r="4"/>
+    <circle class="bulb" cx="630" cy="35" r="4"/>
+  </g>
+
+  <g fill="#9fc49a">
+    <circle class="bulb" cx="140" cy="44" r="4"/>
+    <circle class="bulb" cx="280" cy="37" r="4"/>
+    <circle class="bulb" cx="420" cy="12" r="4"/>
+    <circle class="bulb" cx="560" cy="24" r="4"/>
+    <circle class="bulb" cx="700" cy="44" r="4"/>
+  </g>
+</svg>
+</div>
+
+<div class="content">
+
+  <div class="eyebrow">
+    A little something, a little early...
+  </div>
+
+  <h1>An Early Christmas Present</h1>
+
+  <p class="intro">
+    For Mom, Dad, Lexi, Dezi &amp; Hannah
+    <br>
+  🐾
+  </p>
+
+  <!-- CHRISTMAS CAMPING ILLUSTRATION -->
+
+  <div class="art">
+
+    <svg viewBox="0 0 720 430"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="van" x2="0" y2="1">
+          <stop stop-color="#fff2d6"/>
+          <stop offset="1" stop-color="#d9c8a7"/>
+        </linearGradient>
+
+        <linearGradient id="gift" x2="0" y2="1">
+          <stop stop-color="#d96c5f"/>
+          <stop offset="1" stop-color="#a83f42"/>
+        </linearGradient>
+      </defs>
+
+      <ellipse cx="355" cy="369" rx="300" ry="35"
+               fill="#102a25" opacity=".38"/>
+
+      <!-- Moon -->
+      <circle cx="570" cy="76" r="39" fill="#f7e3ae"/>
+      <circle cx="585" cy="64" r="39" fill="#29483e"/>
+
+      <!-- Stars -->
+      <g fill="#fff0c9">
+        <circle cx="78" cy="55" r="3"/>
+        <circle cx="176" cy="92" r="2"/>
+        <circle cx="291" cy="42" r="3"/>
+        <circle cx="442" cy="78" r="2"/>
+        <circle cx="657" cy="137" r="3"/>
+        <circle cx="626" cy="35" r="2"/>
+      </g>
+
+      <!-- Fairy lights -->
+      <g stroke="#e8c97f" stroke-width="2" fill="none">
+        <path d="M62 145 Q180 95 296 143"/>
+        <path d="M440 143 Q548 92 658 143"/>
+      </g>
+
+      <g fill="#f5d98c">
+        <circle cx="94" cy="137" r="5"/>
+        <circle cx="145" cy="120" r="4"/>
+        <circle cx="200" cy="118" r="5"/>
+        <circle cx="260" cy="133" r="4"/>
+        <circle cx="469" cy="132" r="4"/>
+        <circle cx="523" cy="113" r="5"/>
+        <circle cx="581" cy="116" r="4"/>
+        <circle cx="634" cy="137" r="5"/>
+      </g>
+
+      <!-- Landscape -->
+      <path d="M0 316 Q115 270 235 315
+               Q365 267 492 315
+               Q616 272 720 312
+               L720 430 L0 430Z"
+            fill="#385b43"/>
+
+      <path d="M0 351 Q140 316 265 354
+               Q410 321 535 354
+               Q650 328 720 350
+               L720 430 L0 430Z"
+            fill="#294b3a"/>
+
+      <!-- Background hills -->
+      <path d="M0 310 L95 220 160 292
+               235 228 322 314Z"
+            fill="#4d6b50" opacity=".65"/>
+
+      <path d="M445 315 L545 225 615 292
+               674 232 720 286 720 360Z"
+            fill="#4b694d" opacity=".7"/>
+
+      <!-- Christmas tree -->
+      <g transform="translate(85 147)">
+
+        <path d="M75 0 L17 86 H48 L-2 151
+                 H152 L102 86 H133Z"
+              fill="#174638"
+              stroke="#a5b88a"
+              stroke-width="3"
+              stroke-linejoin="round"/>
+
+        <rect x="66" y="148" width="18" height="35"
+              rx="3" fill="#896044"/>
+
+        <path d="M75 -16 L81 -2 96 0 84 9
+                 88 23 75 15 62 23 66 9 54 0
+                 69 -2Z"
+              fill="#f4d58e"/>
+
+        <g fill="#e7bd70" stroke="#f7e5b4">
+          <circle cx="49" cy="68" r="6"/>
+          <circle cx="103" cy="81" r="6"/>
+          <circle cx="34" cy="119" r="6"/>
+          <circle cx="119" cy="127" r="6"/>
+          <circle cx="76" cy="103" r="6"/>
+        </g>
+
+        <g fill="#bd5c50">
+          <circle cx="81" cy="53" r="6"/>
+          <circle cx="62" cy="132" r="6"/>
+          <circle cx="101" cy="111" r="6"/>
+        </g>
+
+        <path d="M30 83 Q75 111 121 85"
+              fill="none" stroke="#e7d5a6" stroke-width="2"/>
+      </g>
+
+      <!-- Caravan shadow -->
+      <ellipse cx="397" cy="352" rx="184" ry="22"
+               fill="#122b25" opacity=".4"/>
+
+      <!-- Caravan -->
+      <g id="caravan">
+
+        <path d="M234 278 Q238 213 306 205
+                 L469 205 Q535 210 551 278
+                 L551 331 Q551 350 531 350
+                 H255 Q231 350 231 328Z"
+              fill="url(#van)"
+              stroke="#b9a987"
+              stroke-width="5"/>
+
+        <!-- Windows -->
+        <path d="M258 270 Q265 224 311 222
+                 H462 Q505 224 522 270Z"
+              fill="#718e87"
+              stroke="#b9a987"
+              stroke-width="5"/>
+
+        <path d="M263 269 H518"
+              stroke="#f9e8c8" stroke-width="5"/>
+
+        <!-- Door -->
+        <path d="M472 276 V347"
+              stroke="#b9a987" stroke-width="5"/>
+
+        <rect x="485" y="286" width="48" height="62"
+              rx="18" fill="#b75a50"
+              stroke="#e6d3b1" stroke-width="4"/>
+
+        <circle cx="522" cy="317" r="3" fill="#f5d98c"/>
+
+        <!-- Warm window -->
+        <rect x="291" y="286" width="58" height="45"
+              rx="8" fill="#f6d68c"
+              stroke="#a58f6d" stroke-width="4"/>
+
+        <path d="M320 287 V331 M292 309 H348"
+              stroke="#a58f6d" stroke-width="3"/>
+
+        <path d="M233 332 H555"
+              stroke="#bda982" stroke-width="5"/>
+
+        <!-- Wheels -->
+        <circle cx="304" cy="352" r="23"
+                fill="#26352f" stroke="#d3c3a3" stroke-width="7"/>
+        <circle cx="304" cy="352" r="7" fill="#cbb991"/>
+
+        <circle cx="484" cy="352" r="23"
+                fill="#26352f" stroke="#d3c3a3" stroke-width="7"/>
+        <circle cx="484" cy="352" r="7" fill="#cbb991"/>
+
+        <!-- Caravan fairy lights -->
+        <path d="M269 208 Q389 185 520 211"
+              stroke="#f0d28d" stroke-width="3" fill="none"/>
+
+        <g fill="#f5d98c">
+          <circle cx="286" cy="205" r="5"/>
+          <circle cx="329" cy="197" r="5"/>
+          <circle cx="374" cy="194" r="5"/>
+          <circle cx="420" cy="195" r="5"/>
+          <circle cx="465" cy="200" r="5"/>
+          <circle cx="508" cy="208" r="5"/>
+        </g>
+
+      </g>
+
+      <!-- Camping lantern -->
+      <g transform="translate(170 316)">
+        <path d="M0 0 Q0 -24 18 -24 Q36 -24 36 0Z"
+              fill="#d9c79f" stroke="#8d7655" stroke-width="3"/>
+        <path d="M8 -5 Q18 -25 28 -5Z" fill="#f8d98e"/>
+        <path d="M9 -25 Q18 -42 27 -25"
+              fill="none" stroke="#c7b58f" stroke-width="3"/>
+        <rect x="-2" y="0" width="40" height="7"
+              rx="3" fill="#927956"/>
+      </g>
+
+      <!-- Present -->
+      <g id="giftDrawing" transform="translate(360 337)">
+
+        <ellipse cx="0" cy="54" rx="63" ry="12"
+                 fill="#102b24" opacity=".3"/>
+
+        <rect x="-48" y="-4" width="96" height="62"
+              rx="5" fill="url(#gift)"
+              stroke="#f1d28c" stroke-width="3"/>
+
+        <rect x="-8" y="-4" width="16" height="62"
+              fill="#f0cf86"/>
+
+        <rect x="-55" y="-13" width="110" height="16"
+              rx="4" fill="#c75a53"
+              stroke="#f1d28c" stroke-width="3"/>
+
+        <!-- Bow -->
+        <path d="M0 -14 C-48 -52 -47 -2 -8 -5
+                 C-25 -30 -9 -36 0 -14
+                 C10 -36 28 -30 8 -5
+                 C49 -2 48 -52 0 -14Z"
+              fill="none"
+              stroke="#f0cf86"
+              stroke-width="7"
+              stroke-linecap="round"/>
+
+        <!-- Gift tag string -->
+        <path d="M9 -8 Q25 -24 39 -36"
+              fill="none"
+              stroke="#f0cf86"
+              stroke-width="2"/>
+
+        <!-- Gift tag -->
+        <g transform="translate(43 -48) rotate(12)">
+          <path d="M-4 -15 H43 L52 -6 V24 H-4Z"
+                fill="#f3dfb9"
+                stroke="#c5a66e"
+                stroke-width="2"/>
+
+          <circle cx="0" cy="-9" r="3"
+                  fill="#a83f42"/>
+
+          <text x="22" y="-1"
+                fill="#385548"
+                font-family="Georgia"
+                font-size="8"
+                text-anchor="middle"
+                font-weight="bold">
+            Gert
+          </text>
+
+          <text x="22" y="10"
+                fill="#385548"
+                font-family="Georgia"
+                font-size="8"
+                text-anchor="middle"
+                font-weight="bold">
+            &amp; Janet
+          </text>
+        </g>
+
+        <!-- OPEN ME REMOVED -->
+
+      </g>
+
+      <!-- Paw prints -->
+      <g fill="#e8d9b8" opacity=".8">
+        <circle cx="212" cy="380" r="5"/>
+        <circle cx="203" cy="371" r="3"/>
+        <circle cx="212" cy="367" r="3"/>
+        <circle cx="221" cy="371" r="3"/>
+
+        <circle cx="560" cy="390" r="5"/>
+        <circle cx="551" cy="381" r="3"/>
+        <circle cx="560" cy="377" r="3"/>
+        <circle cx="569" cy="381" r="3"/>
+      </g>
+
+    </svg>
+
+    <button class="gift-hit"
+            id="gift"
+            aria-label="Open your Christmas present">
+    </button>
+
+  </div>
+
+  <div class="hint" id="hint">
+    Your present is waiting…
+  </div>
+
+  <div class="buttons">
+
+    <button class="btn" id="openBtn">
+      Open your present 🎁
+    </button>
+
+    <button class="btn secondary" id="musicBtn"
+            aria-pressed="false">
+      ♫ Play the jazz
+    </button>
+
+  </div>
+
+  <p class="music-note" id="musicNote">
+    A little slow jazz for a magical evening. 🎷
+  </p>
+
+  <div class="music-credit">
+    <a href="https://pixabay.com/music/smooth-jazz-velvet-in-the-shadows-nostalgic-sax-462840/"
+       target="_blank" rel="noopener">
+      Velvet in the Shadows – Original track on Pixabay
+    </a>
+  </div>
+
+  <!-- MUSIC FILE -->
+
+  <audio id="backgroundMusic"
+         src="assets/velvet-in-the-shadows.mp3"
+         loop
+         preload="auto">
+  </audio>
+
+  <!-- PERSONAL LETTER -->
+
+  <section class="panel" id="letter">
+
+    <h2>'n Klein Kersfees-verrassing ❤️</h2>
+
+    <p class="greeting">
+      Liewe Ma, Pa, Lexi, Dezi en Hannah,
+    </p>
+
+    <p>
+      Alhoewel ons nie hierdie Kersfees saam gaan wees nie,
+      wou ek nie die geleentheid laat verbygaan sonder om
+      vir julle ietsie spesiaals te stuur nie.
+    </p>
+
+    <p>
+      Ek wil sommer net dankie sê.
+    </p>
+
+    <p>
+      Dankie, Ma en Pa, vir alles wat julle al vir my gedoen het,
+      vir julle ondersteuning, julle aanmoediging en vir al die
+      kere wat julle daar was wanneer ek julle nodig gehad het.
+      Ek weet ons praat nie altyd so baie soos ons dalk behoort nie,
+      maar ek hoop julle weet dat ek baie lief is vir julle en
+      opreg dankbaar is vir alles.
+    </p>
+
+    <p>
+      En natuurlik sou hierdie klein verrassing nie volledig wees
+      sonder Lexi, Dezi en Hannah nie. Julle is almal deel van
+      hierdie familie en deel van die mooi stories wat nog
+      geskryf moet word.
+    </p>
+
+    <p>
+      Hierdie geskenkie het ek met baie liefde aanmekaar gesit.
+      Dit is 'n viering van die lewe wat julle besig is om te bou,
+      die avonture waarop julle gaan en al die mooi herinneringe
+      wat nog voorlê.
+    </p>
+
+    <p>
+      Mag daar nog baie nuwe plekke wees om te ontdek,
+      onverwagse avonture, hope lag en sommer baie mooi
+      sonsondergange waarvoor julle net eers 'n oomblik
+      kan stilstaan.
+    </p>
+
+    <p>
+      Hier is vir minder tyd wat julle na die horlosie kyk,
+      en meer tyd wat julle na sonsondergange kyk.
+      Vir minder gejaag en meer tyd om die klein,
+      mooi dinge in die lewe raak te sien.
+    </p>
+
+    <p style="text-align:center;font-weight:bold;color:#385548">
+      Geseënde Kersfees — sommer 'n bietjie vroeg! ❤️
+    </p>
+
+    <p class="signoff">
+      Baie liefde,<br>
+      <strong>Cindy, Skye, Bella &amp; Sampie</strong> 🐾
+    </p>
+
+    <div class="next-wrap">
+      <button class="btn" id="nextBtn">
+        Daar is nog 'n verrassing…
+      </button>
+    </div>
+
+  </section>
+
+  <!-- FINAL WEBSITE REVEAL -->
+
+  <section class="final" id="final">
+
+    <div class="eyebrow">
+      The adventure continues
+    </div>
+
+    <h2 style="font-weight:normal;font-size:clamp(30px,6vw,48px)">
+      Family on the Move
+    </h2>
+
+    <p>
+      A little celebration of the life you're building,
+      <br>
+      the places you'll go and all the moments still waiting to happen.
+    </p>
+
+    <a id="siteLink"
+       href="#"
+       target="_blank"
+       rel="noopener">
+      LET THE ADVENTURE BEGIN ✨
+    </a>
+
+    <div class="smallprint">
+      Made with love, just for you.
+    </div>
+
+  </section>
+
+</div>
+</main>
+
+<script>
+
+// ADD THE FINISHED FAMILY ON THE MOVE WEBSITE LINK HERE.
+
+const FAMILY_WEBSITE_URL =
+"ADD-YOUR-FINISHED-WEBSITE-LINK-HERE";
+
+const gift = document.getElementById("gift");
+const openBtn = document.getElementById("openBtn");
+const letter = document.getElementById("letter");
+const hint = document.getElementById("hint");
+const nextBtn = document.getElementById("nextBtn");
+const finalScene = document.getElementById("final");
+
+const music = document.getElementById("backgroundMusic");
+const musicBtn = document.getElementById("musicBtn");
+const musicNote = document.getElementById("musicNote");
+
+let opened = false;
+let musicOn = false;
+
+// MUSIC PLAYER
+
+async function startMusic() {
+
+  try {
+
+    await music.play();
+
+    musicOn = true;
+
+    musicBtn.textContent = "♫ Pause the jazz";
+
+    musicBtn.setAttribute("aria-pressed", "true");
+
+    musicNote.textContent =
+      "Velvet in the Shadows is playing. Enjoy the music. 🎷";
+
+  } catch (error) {
+
+    musicOn = false;
+
+    musicBtn.textContent = "♫ Play the jazz";
+
+    musicBtn.setAttribute("aria-pressed", "false");
+
+    musicNote.textContent =
+      "Tap Play the jazz to start the music. 🎷";
+
+  }
+
+}
+
+function pauseMusic() {
+
+  music.pause();
+
+  musicOn = false;
+
+  musicBtn.textContent = "♫ Play the jazz";
+
+  musicBtn.setAttribute("aria-pressed", "false");
+
+  musicNote.textContent = "The music is paused. ♫";
+
+}
+
+musicBtn.addEventListener("click", async () => {
+
+  if (musicOn) {
+    pauseMusic();
+  } else {
+    await startMusic();
+  }
+
+});
+
+// ATTEMPT AUTOPLAY.
+// BROWSERS MAY REQUIRE A USER TAP BEFORE SOUND IS ALLOWED.
+
+window.addEventListener("load", () => {
+
+  startMusic();
+
+});
+
+// OPEN THE PRESENT
+
+function openPresent() {
+
+  if (opened) return;
+
+  opened = true;
+
+  const drawing = document.getElementById("giftDrawing");
+
+  drawing.style.transition =
+    "transform .7s ease, opacity .7s ease";
+
+  drawing.style.transform =
+    "translate(0px, -95px) rotate(12deg) scale(1.08)";
+
+  drawing.style.opacity = "0";
+
+  openBtn.style.display = "none";
+
+  hint.textContent =
+    "A little love, wrapped up just for you…";
+
+  window.setTimeout(() => {
+
+    letter.classList.add("show");
+
+    letter.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  }, 550);
+
+}
+
+gift.addEventListener("click", openPresent);
+
+openBtn.addEventListener("click", openPresent);
+
+// FINAL WEBSITE REVEAL
+
+nextBtn.addEventListener("click", () => {
+
+  const link = document.getElementById("siteLink");
+
+  if (FAMILY_WEBSITE_URL.startsWith("http")) {
+
+    link.href = FAMILY_WEBSITE_URL;
+
+  } else {
+
+    link.removeAttribute("href");
+
+    link.textContent = "WEBSITE LINK TO BE ADDED";
+
+    link.style.opacity = ".7";
+
+    link.style.cursor = "default";
+
+  }
+
+  finalScene.classList.add("show");
+
+  finalScene.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+});
+
+</script>
+
+</body>
+</html>
