@@ -742,13 +742,8 @@ h1 {
     </p>
 
     <p>
-      Ek wil sommer net dankie sê.
-    </p>
-
-    <p>
-      Dankie, Ma en Pa, ietsie kleins omdat ek dankbaar is vir 
-      julle liefde en ondersteuning deur die jare.
-      
+      Ek wil sommer net dankie sê vir al julle liefde en 
+      ondersteuning deur die jare.
     </p>
 
     <p>
@@ -832,7 +827,7 @@ h1 {
 
 <script>
 
-// FINISHED FAMILY ON THE MOVE WEBSITE LINK.
+// FAMILY ON THE MOVE WEBSITE
 
 const FAMILY_WEBSITE_URL =
 "https://wandering-wind-2e73.cindy-swig26.workers.dev/";
@@ -843,6 +838,7 @@ const letter = document.getElementById("letter");
 const hint = document.getElementById("hint");
 const nextBtn = document.getElementById("nextBtn");
 const finalScene = document.getElementById("final");
+const siteLink = document.getElementById("siteLink");
 
 const music = document.getElementById("backgroundMusic");
 const musicBtn = document.getElementById("musicBtn");
@@ -850,10 +846,13 @@ const musicNote = document.getElementById("musicNote");
 
 let opened = false;
 let musicOn = false;
+let adventureOpened = false;
 
 // MUSIC PLAYER
 
 async function startMusic() {
+
+  if (adventureOpened) return;
 
   try {
 
@@ -877,15 +876,16 @@ async function startMusic() {
     musicBtn.setAttribute("aria-pressed", "false");
 
     musicNote.textContent =
-      "Tap Play the jazz to start the music. 🎷";
+      "If the music didn't start, tap Play the jazz. 🎷";
 
   }
 
 }
 
-function pauseMusic() {
+function stopMusic() {
 
   music.pause();
+  music.currentTime = 0;
 
   musicOn = false;
 
@@ -893,25 +893,26 @@ function pauseMusic() {
 
   musicBtn.setAttribute("aria-pressed", "false");
 
-  musicNote.textContent = "The music is paused. ♫";
+  musicNote.textContent =
+    "The adventure awaits. Enjoy your surprise! ❤️";
 
 }
 
 musicBtn.addEventListener("click", async () => {
 
+  if (adventureOpened) return;
+
   if (musicOn) {
-    pauseMusic();
+    music.pause();
+    musicOn = false;
+
+    musicBtn.textContent = "♫ Play the jazz";
+    musicBtn.setAttribute("aria-pressed", "false");
+    musicNote.textContent = "The music is paused. ♫";
+
   } else {
     await startMusic();
   }
-
-});
-
-// BROWSERS MAY REQUIRE A USER TAP BEFORE SOUND IS ALLOWED.
-
-window.addEventListener("load", () => {
-
-  startMusic();
 
 });
 
@@ -922,6 +923,11 @@ function openPresent() {
   if (opened) return;
 
   opened = true;
+
+  // The present-opening click is the visitor interaction
+  // that allows the browser to start the music.
+
+  startMusic();
 
   const drawing = document.getElementById("giftDrawing");
 
@@ -959,16 +965,36 @@ openBtn.addEventListener("click", openPresent);
 
 nextBtn.addEventListener("click", () => {
 
-  const link = document.getElementById("siteLink");
-
-  link.href = FAMILY_WEBSITE_URL;
-
   finalScene.classList.add("show");
 
   finalScene.scrollIntoView({
     behavior: "smooth",
     block: "center"
   });
+
+});
+
+// STOP MUSIC AND OPEN THE FAMILY WEBSITE
+
+siteLink.addEventListener("click", (event) => {
+
+  event.preventDefault();
+
+  if (adventureOpened) return;
+
+  adventureOpened = true;
+
+  // Stop the music before opening the new website.
+
+  stopMusic();
+
+  // Open the Family on the Move website.
+
+  window.open(
+    FAMILY_WEBSITE_URL,
+    "_blank",
+    "noopener"
+  );
 
 });
 
