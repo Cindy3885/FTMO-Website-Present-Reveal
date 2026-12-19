@@ -389,60 +389,60 @@ The following screenshots provide visual overviews of the different components a
 
 An overview of the standalone browser game, its visual presentation and personalised gameplay experience.
 
-![Game screenshot 1](screenshots/game1.png)
-![Game screenshot 2](screenshots/game2.png)
-![Game screenshot 3](screenshots/game3.png)
-![Game screenshot 4](screenshots/game4.png)
-![Game screenshot 5](screenshots/game5.png)
-![Game screenshot 6](screenshots/game6.png)
-![Game screenshot 7](screenshots/game7.png)
-![Game screenshot 8](screenshots/game8.png)
-![Game screenshot 9](screenshots/game9.png)
-![Game screenshot 10](screenshots/game10.png)
-![Game screenshot 11](screenshots/game11.png)
-![Game screenshot 12](screenshots/game12.png)
+![Game screenshot 1](game1.png)
+![Game screenshot 2](game2.png)
+![Game screenshot 3](game3.png)
+![Game screenshot 4](game4.png)
+![Game screenshot 5](game5.png)
+![Game screenshot 6](game6.png)
+![Game screenshot 7](game7.png)
+![Game screenshot 8](game8.png)
+![Game screenshot 9](game9.png)
+![Game screenshot 10](game10.png)
+![Game screenshot 11](game11.png)
+![Game screenshot 12](game12.png)
 
 ### 📊 Creator HQ – Personal Dashboard
 
 Screenshots showing the private dashboard environment, its reporting interface and the information available to the creators.
 
-![Dashboard screenshot 1](screenshots/dashboard1.png)
-![Dashboard screenshot 2](screenshots/dashboard2.png)
-![Dashboard screenshot 3](screenshots/dashboard3.png)
-![Dashboard screenshot 4](screenshots/dashboard4.png)
-![Dashboard screenshot 5](screenshots/dashboard5.png)
-![Dashboard screenshot 6](screenshots/dashboard6.png)
-![Dashboard screenshot 7](screenshots/dashboard7.png)
-![Dashboard screenshot 8](screenshots/dashboard8.png)
-![Dashboard screenshot 9](screenshots/dashboard9.png)
-![Dashboard screenshot 10](screenshots/dashboard10.png)
+![Dashboard screenshot 1](dashboard1.png)
+![Dashboard screenshot 2](dashboard2.png)
+![Dashboard screenshot 3](dashboard3.png)
+![Dashboard screenshot 4](dashboard4.png)
+![Dashboard screenshot 5](dashboard5.png)
+![Dashboard screenshot 6](dashboard6.png)
+![Dashboard screenshot 7](dashboard7.png)
+![Dashboard screenshot 8](dashboard8.png)
+![Dashboard screenshot 9](dashboard9.png)
+![Dashboard screenshot 10](dashboard10.png)
 
 ### ☁️ Cloudflare – Backend Infrastructure
 
 An overview of the Cloudflare infrastructure used to host the website and game and operate the backend services, including the Hannah AI Worker and Creator HQ dashboard Worker.
 
-![Cloudflare infrastructure](screenshots/cloudfare.png)
+![Cloudflare infrastructure](cloudfare.png)
 
 ### 🌌 Family on the Move – Website
 
 An overview of the interactive storybook website, illustrated family imagery, content pages and visual atmosphere.
 
-![Website screenshot 1](screenshots/website1.png)
-![Website screenshot 2](screenshots/website2.png)
-![Website screenshot 3](screenshots/website3.png)
-![Website screenshot 4](screenshots/website4.png)
-![Website screenshot 5](screenshots/website5.png)
-![Website screenshot 6](screenshots/website6.png)
-![Website screenshot 7](screenshots/website7.png)
-![Website screenshot 8](screenshots/website8.png)
+![Website screenshot 1](website1.png)
+![Website screenshot 2](website2.png)
+![Website screenshot 3](website3.png)
+![Website screenshot 4](website4.png)
+![Website screenshot 5](website5.png)
+![Website screenshot 6](website6.png)
+![Website screenshot 7](website7.png)
+![Website screenshot 8](website8.png)
 
 ### 🎄 An Early Christmas Present – Website Reveal
 
 The interactive Christmas gift experience created to introduce and reveal the Family on the Move website.
 
-![Christmas present reveal screenshot 1](screenshots/present1.png)
-![Christmas present reveal screenshot 2](screenshots/present2.png)
-![Christmas present reveal screenshot 3](screenshots/present3.png)
+![Christmas present reveal screenshot 1](present1.png)
+![Christmas present reveal screenshot 2](present2.png)
+![Christmas present reveal screenshot 3](present3.png)
 
 ## Repository layout
 
