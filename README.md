@@ -246,7 +246,7 @@ The intention is to make the website feel more interactive and approachable whil
 
 ## 📊 Creator HQ – Private Dashboard & Smart Reporting
 
-Creator HQ is a private, password-protected dashboard developed to make website management, reporting and basic administration easier for the creators.
+Creator HQ is a private, password-protected dashboard developed to make website management, reporting and basic administration easier for the creators. See screenshots of the private dashboard down below.
 
 The thinking behind this component was practical.
 
