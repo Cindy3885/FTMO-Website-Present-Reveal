@@ -3,6 +3,9 @@
 
 *A little Christmas surprise, wrapped in code, creativity and love.*
 
+## VIEW PRESENT REVEAL HERE - (https://cindy3885.github.io/FTMO-Website-Present-Reveal/)
+## VIEW WEBSITE ONLY - (https://wandering-wind-2e73.cindy-swig26.workers.dev/)
+
 ## 🎁 About the Project
 
 An Early Christmas Present is a personalised, interactive Christmas gift experience designed to turn a traditional present unveiling into something a little more magical.
@@ -95,10 +98,11 @@ Technology doesn't always have to be about productivity, automation or business 
 
 **Less routine. More life. More memories.**
 
-Family on the Move is the home on the web for Gert and Janet, a retired couple who travel South Africa in their caravan, and their three dogs: Hannah, Dezi and Lexi. This repository holds the public website, a small camping game, a chat mascot called Hannah, and a private dashboard for the creators.
+## View the website here - (https://wandering-wind-2e73.cindy-swig26.workers.dev/)
+## View the personalised game *The Great Camping Getaway* here - (https://fotm-game.cindy-swig26.workers.dev/)
+## View "Ask Hannah" here - (https://wandering-wind-2e73.cindy-swig26.workers.dev/AskHannah)
 
-- Website: https://wandering-wind-2e73.cindy-swig26.workers.dev/
-- Game, *The Great Camping Getaway*: https://fotm-game.cindy-swig26.workers.dev/
+Family on the Move is the home on the web for Gert and Janet, a retired couple who travel South Africa in their caravan, and their three dogs: Hannah, Dezi and Lexi. This repository holds the public website, a small camping game, a chat mascot called Hannah, and a private dashboard for the creators.
 
 Everything runs on free services. No secret or API key is stored in this repository or in any page.
 
@@ -143,7 +147,7 @@ A second Worker (`creator-worker.js`) with a Cloudflare D1 database (SQLite).
 ## Repository layout
 
 ```
-site/            The website. Upload this folder to Cloudflare.
+site/            The website. Uploaded folder to Cloudflare.
   index.html, OurStory.html, MeetFamily.html, Giveaways.html,
   WorkWithUs.html, AskHannah.html, Contact.html, creator.html
   runtime.js, track.js, config.js, img/
@@ -152,7 +156,7 @@ workers/
   hannah-worker.js
   creator-worker.js
   schema.sql
-SETUP.md         Step by step set-up
+SETUP.md         
 ```
 
 ## Privacy and safety choices
