@@ -172,12 +172,10 @@ SETUP.md
 
 Created by Cindy Swigelaar for Gert, Janet, Hannah, Dezi and Lexi. All rights reserved. Story, photographs and artwork belong to the family.
 
-Created by **Cindy Swigelaar**
-
 
 ---
 
-**Project:** An Early Christmas Present  
+**Project:** An Early Christmas Present Digital Website Reveal
 **Creator:** Cindy Swigelaar  
 **Year:** 2026  
 **Purpose:** Interactive digital gift unveiling  
