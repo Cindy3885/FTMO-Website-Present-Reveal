@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -432,7 +433,7 @@ h1 {
   <p class="intro">
     For Mom, Dad, Lexi, Dezi &amp; Hannah
     <br>
-  🐾
+    🐾
   </p>
 
   <!-- CHRISTMAS CAMPING ILLUSTRATION -->
@@ -861,10 +862,10 @@ h1 {
 
 <script>
 
-// ADD THE FINISHED FAMILY ON THE MOVE WEBSITE LINK HERE.
+// FINISHED FAMILY ON THE MOVE WEBSITE LINK.
 
 const FAMILY_WEBSITE_URL =
-"ADD-YOUR-FINISHED-WEBSITE-LINK-HERE";
+"https://wandering-wind-2e73.cindy-swig26.workers.dev/";
 
 const gift = document.getElementById("gift");
 const openBtn = document.getElementById("openBtn");
@@ -991,21 +992,7 @@ nextBtn.addEventListener("click", () => {
 
   const link = document.getElementById("siteLink");
 
-  if (FAMILY_WEBSITE_URL.startsWith("http")) {
-
-    link.href = FAMILY_WEBSITE_URL;
-
-  } else {
-
-    link.removeAttribute("href");
-
-    link.textContent = "WEBSITE LINK TO BE ADDED";
-
-    link.style.opacity = ".7";
-
-    link.style.cursor = "default";
-
-  }
+  link.href = FAMILY_WEBSITE_URL;
 
   finalScene.classList.add("show");
 
